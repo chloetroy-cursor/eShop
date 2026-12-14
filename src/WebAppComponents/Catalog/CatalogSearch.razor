@@ -1,20 +1,21 @@
 ﻿@inject CatalogService CatalogService
 @inject NavigationManager Nav
+@inject IStringLocalizer<SharedResources> T
 
 @if (catalogBrands is not null && catalogItemTypes is not null)
 {
     <div class="catalog-search">
         <div class="catalog-search-header">
             <img role="presentation" src="icons/filters.svg" />
-            Filters
+            @T["Filters"]
         </div>
         <div class="catalog-search-types">
             <div class="catalog-search-group">
-                <h3>Brand</h3>
+                <h3>@T["Brand"]</h3>
                 <div class="catalog-search-group-tags">
                     <a href="@BrandUri(null)"
                     class="catalog-search-tag @(BrandId == null ? "active " : "")">
-                        All
+                        @T["All"]
                     </a>
                     @foreach (var brand in catalogBrands)
                     {
@@ -26,12 +27,12 @@
                 </div>
             </div>
             <div class="catalog-search-group">
-                <h3>Type</h3>
+                <h3>@T["Type"]</h3>
 
                 <div class="catalog-search-group-tags">
                     <a href="@TypeUri(null)"
                     class="catalog-search-tag @(ItemTypeId == null ? "active " : "")">
-                    All
+                        @T["All"]
                     </a>
                     @foreach (var itemType in catalogItemTypes)
                     {

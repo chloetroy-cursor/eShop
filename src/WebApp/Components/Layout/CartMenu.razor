@@ -3,9 +3,10 @@
 @inject BasketState Basket
 @inject LogOutService LogOutService
 @inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResources> T
 @implements IDisposable
 
-<a aria-label="cart" href="cart">
+<a aria-label="@T["Cart"]" href="cart">
     <img role="presentation" src="icons/cart.svg" />
     @if (basketItems?.Count > 0)
     {

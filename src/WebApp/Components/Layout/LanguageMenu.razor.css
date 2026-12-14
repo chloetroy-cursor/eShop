@@ -4,6 +4,13 @@
     gap: 0.75rem;
 }
 
+.language-label {
+    color: #000;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .language-menu a {
     color: #000;
     text-decoration: none;

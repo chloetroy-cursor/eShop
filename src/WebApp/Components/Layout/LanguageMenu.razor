@@ -1,8 +1,10 @@
 @using System.Globalization
 @using eShop.WebApp.Localization
 @inject NavigationManager Nav
+@inject IStringLocalizer<SharedResources> T
 
-<nav class="language-menu" aria-label="Language">
+<nav class="language-menu" aria-label="@T["Language"]">
+    <span class="language-label">@T["Language"]</span>
     @foreach (var culture in SupportedCultures.All)
     {
         var current = IsCurrent(culture);

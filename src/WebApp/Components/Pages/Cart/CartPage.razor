@@ -2,30 +2,31 @@
 @inject NavigationManager Nav
 @inject BasketState Basket
 @inject IProductImageUrlProvider ProductImages
+@inject IStringLocalizer<SharedResources> T
 @attribute [StreamRendering]
 @attribute [Authorize]
 
-<PageTitle>Shopping Bag | AdventureWorks</PageTitle>
-<SectionContent SectionName="page-header-title">Shopping bag</SectionContent>
+<PageTitle>@T["ShoppingBagTitle"] | AdventureWorks</PageTitle>
+<SectionContent SectionName="page-header-title">@T["ShoppingBagTitle"]</SectionContent>
 
 <div class='cart'>
     @if (basketItems is null)
     {
-        <p>Loading...</p>
+        <p>@T["Loading"]</p>
     }
     else if (basketItems.Count == 0)
     {
         <p>
-            Your shopping bag is empty. <a href="">Continue shopping.</a>
+            @T["ShoppingBagEmpty"] <a href="">@T["ContinueShoppingPeriod"]</a>
         </p>
     }
     else
     {
         <div class='cart-items'>
             <div class='cart-item-header'>
-                <div class='catalog-item-info'>Products</div>
-                <div class='catalog-item-quantity'>Quantity</div>
-                <div class='catalog-item-total'>Total</div>
+                <div class='catalog-item-info'>@T["Products"]</div>
+                <div class='catalog-item-quantity'>@T["Quantity"]</div>
+                <div class='catalog-item-total'>@T["Total"]</div>
             </div>
             @foreach (var item in basketItems)
             {
@@ -42,12 +43,12 @@
                         <form method="post" data-enhance>
                             <input type="hidden" name="_handler" value="update-cart" />
                             <AntiforgeryToken />
-                            <input aria-label="product quantity" type="number" name="UpdateQuantityValue" value="@quantity" min="0" />
+                            <input aria-label="@T["ProductQuantity"]" type="number" name="UpdateQuantityValue" value="@quantity" min="0" />
                             <button type="submit" 
                                     class="button button-secondary"
                                     name="UpdateQuantityId" 
                                     value="@item.ProductId">
-                                Update
+                                @T["Update"]
                             </button>
                         </form>
                     </div>
@@ -63,17 +64,17 @@
             <div class="cart-summary-container">
                 <div class="cart-summary-header">
                     <img role="presentation" src="icons/cart.svg" />
-                    Your shopping bag
+                    @T["YourShoppingBag"]
                     <span class="filter-badge">@TotalQuantity</span>
                 </div>
                 <div class="cart-summary-total">
-                    <div>Total</div>
+                    <div>@T["Total"]</div>
                     <div>$@TotalPrice?.ToString("0.00")</div>
                 </div>
-                <a href="checkout" class="button button-primary">Check out</a>
+                <a href="checkout" class="button button-primary">@T["CheckOut"]</a>
                 <a href="" class="cart-summary-link">
                     <img role="presentation" src="icons/arrow-left.svg" />
-                    <p>Continue shopping</p>
+                    <p>@T["ContinueShopping"]</p>
                 </a>
             </div>
         </div>
