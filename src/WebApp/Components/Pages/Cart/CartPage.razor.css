@@ -118,6 +118,10 @@
     text-decoration: none;
 }
 
+html[dir="rtl"] .cart-summary-link img {
+    transform: scaleX(-1);
+}
+
 .cart-summary .filter-badge {
     background: #000;
     color: #FFF;
@@ -130,7 +134,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 @media only screen and (max-width: 480px) { 

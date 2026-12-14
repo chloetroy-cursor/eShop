@@ -37,13 +37,13 @@
     font-style: normal;
     font-weight: 600;
     line-height: 150%;
-    text-align: left;
+    text-align: start;
     flex-basis: 100%;
 }
 
 .catalog-product-content .price {
     color: #444;
-    text-align: left;
+    text-align: start;
     font-size: 1rem;
     font-style: normal;
     font-weight: 600;
@@ -55,7 +55,7 @@
     font-size: 0.875rem;
     font-style: normal;
     line-height: 150%;
-    text-align: left;
+    text-align: start;
     flex-basis: 100%;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -68,8 +68,8 @@
     font-size: 0.8125rem;
     font-style: normal;
     line-height: 150%;
-    text-align: right;
-    margin-left: auto;
+    text-align: end;
+    margin-inline-start: auto;
 }
 
 

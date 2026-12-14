@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="ReadyForAdventure" xml:space="preserve">
+    <value>Ready for a new adventure?</value>
+  </data>
+  <data name="CatalogSubtitle" xml:space="preserve">
+    <value>Start the season with the latest in clothing and equipment.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Brand" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="InStock" xml:space="preserve">
+    <value>{0} in stock</value>
+  </data>
+  <data name="AddToShoppingBag" xml:space="preserve">
+    <value>Add to shopping bag</value>
+  </data>
+  <data name="LogInToPurchase" xml:space="preserve">
+    <value>Log in to purchase</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="ProductNotFound" xml:space="preserve">
+    <value>Sorry, we couldn't find any such product.</value>
+  </data>
+  <data name="In" xml:space="preserve">
+    <value>in</value>
+  </data>
+  <data name="ShoppingBag" xml:space="preserve">
+    <value>shopping bag</value>
+  </data>
+  <data name="ShoppingBagTitle" xml:space="preserve">
+    <value>Shopping bag</value>
+  </data>
+  <data name="ShoppingBagEmpty" xml:space="preserve">
+    <value>Your shopping bag is empty.</value>
+  </data>
+  <data name="ContinueShopping" xml:space="preserve">
+    <value>Continue shopping</value>
+  </data>
+  <data name="ContinueShoppingPeriod" xml:space="preserve">
+    <value>Continue shopping.</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="YourShoppingBag" xml:space="preserve">
+    <value>Your shopping bag</value>
+  </data>
+  <data name="CheckOut" xml:space="preserve">
+    <value>Check out</value>
+  </data>
+  <data name="MyOrders" xml:space="preserve">
+    <value>My orders</value>
+  </data>
+  <data name="LogOut" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>product quantity</value>
+  </data>
+  <data name="Cart" xml:space="preserve">
+    <value>Shopping bag</value>
+  </data>
+</root>

@@ -4,6 +4,7 @@
 @using Microsoft.AspNetCore.Authentication
 @inject LogOutService LogOutService
 @inject NavigationManager Nav
+@inject IStringLocalizer<SharedResources> T
 
 <AuthorizeView>
     <Authorized>
@@ -11,16 +12,16 @@
         <div class="dropdown-menu">
             <span class="dropdown-button"><img role="presentation" src="icons/user.svg" /></span>
             <div class="dropdown-content">
-                <a class="dropdown-item" href="user/orders">My orders</a>
+                <a class="dropdown-item" href="user/orders">@T["MyOrders"]</a>
                 <form class="dropdown-item" method="post" action="user/logout" @formname="logout" @onsubmit="LogOutAsync">
                     <AntiforgeryToken />
-                    <button type="submit">Log out</button>
+                    <button type="submit">@T["LogOut"]</button>
                 </form>
             </div>
         </div>
     </Authorized>
     <NotAuthorized>
-        <a aria-label="Sign in" href="@Pages.User.LogIn.Url(Nav)"><img role="presentation" src="icons/user.svg" /></a>
+        <a aria-label="@T["SignIn"]" href="@Pages.User.LogIn.Url(Nav)"><img role="presentation" src="icons/user.svg" /></a>
     </NotAuthorized>
 </AuthorizeView>
 

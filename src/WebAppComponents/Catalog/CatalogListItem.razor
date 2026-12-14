@@ -1,5 +1,6 @@
 ﻿@using eShop.WebAppComponents.Item
 @inject IProductImageUrlProvider ProductImages
+@inject IStringLocalizer<SharedResources> T
 
 <div class="catalog-item">
     <a class="catalog-product" href="@ItemHelper.Url(Item)" data-enhance-nav="false">
@@ -10,7 +11,7 @@
             <span class='name'>@Item.Name</span>
             <span class='description'>@Item.Description</span>
             <span class='price'>$@Item.Price.ToString("0.00")</span>
-            <span class='stock'>@Item.AvailableStock in stock</span>
+            <span class='stock'>@T["InStock", Item.AvailableStock]</span>
         </span>
     </a>
 </div>

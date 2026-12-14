@@ -1,4 +1,5 @@
 ﻿using eShop.WebApp.Components;
+using eShop.WebApp.Localization;
 using eShop.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddLocalization();
 
 builder.AddApplicationServices();
 
@@ -21,12 +23,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseRequestLocalization(SupportedCultures.CreateRequestLocalizationOptions());
 app.UseAntiforgery();
 
 app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 
+app.MapCultureEndpoints();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.MapForwarder("/product-images/{id}", "https+http://catalog-api", "/api/catalog/items/{id}/pic");
