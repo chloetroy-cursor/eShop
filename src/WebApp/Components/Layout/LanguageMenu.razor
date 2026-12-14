@@ -1,0 +1,31 @@
+@using System.Globalization
+@using eShop.WebApp.Localization
+@inject NavigationManager Nav
+
+<nav class="language-menu" aria-label="Language">
+    @foreach (var culture in SupportedCultures.All)
+    {
+        var current = IsCurrent(culture);
+        <a href="@SetCultureHref(culture.Code)"
+           class="@(current ? "active" : null)"
+           lang="@culture.Code"
+           hreflang="@culture.Code"
+           aria-current="@(current ? "true" : null)">@culture.NativeName</a>
+    }
+</nav>
+
+@code {
+    private SupportedCulture Current => SupportedCultures.Find(CultureInfo.CurrentUICulture.Name);
+
+    private bool IsCurrent(SupportedCulture culture)
+        => culture.Code.Equals(Current.Code, StringComparison.OrdinalIgnoreCase);
+
+    private string SetCultureHref(string code)
+    {
+        var relative = Nav.ToBaseRelativePath(Nav.Uri);
+        var redirect = string.IsNullOrEmpty(relative)
+            ? "/"
+            : relative[0] == '/' ? relative : "/" + relative;
+        return $"culture/set?culture={Uri.EscapeDataString(code)}&redirectUri={Uri.EscapeDataString(redirect)}";
+    }
+}

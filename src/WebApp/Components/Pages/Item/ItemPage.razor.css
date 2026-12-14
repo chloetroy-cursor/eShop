@@ -1,5 +1,6 @@
 ﻿.item-details {
-    padding: 0 5rem 0 10rem;
+    padding: 0;
+    padding-inline: 10rem 5rem;
     display: flex;
     align-items: flex-start;
     gap: 4rem;

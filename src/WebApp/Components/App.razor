@@ -1,5 +1,10 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Globalization
+@using eShop.WebApp.Localization
+@{
+    var ui = SupportedCultures.Find(CultureInfo.CurrentUICulture.Name);
+}
+<!DOCTYPE html>
+<html lang="@ui.Code" dir="@ui.Dir">
 
 <head>
     <meta charset="utf-8" />
