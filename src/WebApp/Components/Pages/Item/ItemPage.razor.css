@@ -58,6 +58,37 @@ a {
     color: black;
 }
 
+.more-from-brand {
+    padding: 0 5rem 0 10rem;
+    margin-top: 4rem;
+}
+
+.more-from-brand h2 {
+    color: #000;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 150%;
+    margin: 0 0 1.5rem 0;
+}
+
+.more-from-brand .catalog-items {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+/* The catalog grid styles its cards' links from Catalog.razor.css, not from CatalogListItem itself. */
+.more-from-brand ::deep a.catalog-product {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    color: #000;
+    text-decoration: none;
+}
+
 @media only screen and (max-width: 480px) { 
     .item-details {
         padding: 1.5rem 1rem 0 1rem;
@@ -69,6 +100,11 @@ a {
         width: 100%;
         max-width: none;
     }
+
+    .more-from-brand {
+        padding: 0 1rem;
+        margin-top: 2.5rem;
+    }
 }
 
 @media only screen and (min-width: 481px) and (max-width: 1024px) { 
@@ -76,4 +112,8 @@ a {
         gap: 1rem;
         padding: 0 3rem 0 3rem;
     }    
+
+    .more-from-brand {
+        padding: 0 3rem;
+    }
 }

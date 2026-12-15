@@ -58,6 +58,19 @@
             }
         </div>
     </div>
+
+    @if (moreFromBrand.Count > 0)
+    {
+        <section class="more-from-brand" aria-labelledby="more-from-brand-heading">
+            <h2 id="more-from-brand-heading">More from this brand</h2>
+            <div class="catalog-items">
+                @foreach (var related in moreFromBrand)
+                {
+                    <CatalogListItem Item="@related" />
+                }
+            </div>
+        </section>
+    }
 }
 else if (notFound)
 {
@@ -68,7 +81,10 @@ else if (notFound)
 }
 
 @code {
+    private const int MoreFromBrandCount = 3;
+
     private CatalogItem? item;
+    private List<CatalogItem> moreFromBrand = [];
     private int numInCart;
     private bool isLoggedIn;
     private bool notFound;
@@ -85,6 +101,10 @@ else if (notFound)
         {
             isLoggedIn = HttpContext?.User.Identity?.IsAuthenticated == true;
             item = await CatalogService.GetCatalogItem(ItemId);
+            if (item is not null)
+            {
+                moreFromBrand = await GetMoreFromBrandAsync(item);
+            }
             await UpdateNumInCartAsync();
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
@@ -107,6 +127,16 @@ else if (notFound)
             await BasketState.AddAsync(item);
             await UpdateNumInCartAsync();
         }
+    }
+
+    private async Task<List<CatalogItem>> GetMoreFromBrandAsync(CatalogItem current)
+    {
+        // One extra so there are still enough after dropping the current item.
+        var result = await CatalogService.GetCatalogItems(0, MoreFromBrandCount + 1, current.CatalogBrandId, null);
+        return result.Data
+            .Where(candidate => candidate.Id != current.Id)
+            .Take(MoreFromBrandCount)
+            .ToList();
     }
 
     private async Task UpdateNumInCartAsync()
