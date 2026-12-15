@@ -45,7 +45,29 @@ test('Item page shows stock, brand and type', async ({ page }) => {
   await page.goto('/item/99');
 
   await expect(page.getByRole('heading', { name: 'Adventurer GPS Watch' })).toBeVisible();
-  await expect(page.locator('.stock')).toHaveText(/^\d+ in stock$/);
+  await expect(page.locator('.item-details .stock')).toHaveText(/^\d+ in stock$/);
   await expect(page.getByText('Brand: Solstix')).toBeVisible();
   await expect(page.getByText('Type: Navigation')).toBeVisible();
+});
+
+test('Item page shows up to 3 other items from the same brand', async ({ page }) => {
+  await page.goto('/item/99');
+
+  const row = page.getByRole('region', { name: 'More from this brand' });
+  const cards = row.locator('.catalog-item');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.locator('.name')).toHaveText([
+    'Alpine Peak Down Jacket',
+    'Basecamp Duffle Bag',
+    'Elemental 3-Season Tent',
+  ]);
+  await expect(row.getByRole('link', { name: 'Adventurer GPS Watch' })).toHaveCount(0);
+  await expect(cards.first().locator('.price')).toHaveText(/^\$\d+\.\d{2}$/);
+
+  await cards.first().click();
+  await expect(page).toHaveURL(/\/item\/28$/);
+  await expect(page.getByRole('heading', { name: 'Alpine Peak Down Jacket' })).toBeVisible();
+  await expect(page.getByText('Brand: Solstix')).toBeVisible();
+  await expect(row.getByRole('link', { name: 'Adventurer GPS Watch' })).toBeVisible();
+  await expect(row.getByRole('link', { name: 'Alpine Peak Down Jacket' })).toHaveCount(0);
 });
